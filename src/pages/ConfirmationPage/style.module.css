@@ -1,0 +1,67 @@
+.page {
+  margin: 0 auto;
+  max-width: 940px;
+  padding: 58px 36px 120px;
+}
+
+.page h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 38px;
+}
+
+.formBox {
+  background: #fff;
+  border: 2px solid #000;
+  padding: 36px 44px;
+}
+
+.formBox h2 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.wideButton {
+  align-items: center;
+  background: #000;
+  border: 2px solid #000;
+  color: #fff;
+  display: inline-flex;
+  font-size: 31px;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 104px;
+  padding: 16px 22px;
+  text-align: center;
+  width: 100%;
+}
+
+.wideButton:hover {
+  background: #222;
+}
+
+.inlineButton {
+  font-size: 22px;
+  margin-top: 20px;
+  min-height: 64px;
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding: 34px 16px 70px;
+  }
+
+  .page h1 {
+    font-size: 34px;
+  }
+
+  .formBox {
+    padding: 24px 18px;
+  }
+
+  .wideButton {
+    font-size: 28px;
+  }
+}

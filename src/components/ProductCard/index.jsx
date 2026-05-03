@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { money } from '../../utils/format';
+import styles from './style.module.css';
 
 export function ProductCard({ product, compact = false }) {
   const { addItem } = useCart();
 
   return (
-    <article className={`product-card ${compact ? 'compact' : ''}`}>
-      <Link className="photo-placeholder" to={`/products/${product.id}`}>
+    <article className={`${styles.productCard} ${compact ? styles.compact : ''}`}>
+      <Link className={styles.photoPlaceholder} to={`/products/${product.id}`}>
         [ФОТО]
       </Link>
       <Link to={`/products/${product.id}`}>

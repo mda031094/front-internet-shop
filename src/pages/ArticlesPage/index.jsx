@@ -1,16 +1,17 @@
 import { Link } from 'react-router-dom';
 import { articles } from '../../data/mockData';
+import styles from './style.module.css';
 
 export function ArticlesPage() {
   return (
-    <div className="page articles-page">
+    <div className={styles.page}>
       <h1>Статьи</h1>
-      <div className="articles-list">
+      <div className={styles.articlesList}>
         {articles.map((article) => (
-          <article className="article-card" key={article.id}>
+          <article className={styles.articleCard} key={article.id}>
             <h2>{article.title}</h2>
             <p>{article.excerpt}</p>
-            <div className="filter-divider" />
+            <div className={styles.filterDivider} />
             <Link to={`/articles/${article.id}`}>Читать далее →</Link>
           </article>
         ))}

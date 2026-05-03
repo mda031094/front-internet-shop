@@ -1,0 +1,22 @@
+.page {
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 58px 36px 120px;
+}
+
+.page h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 38px;
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding: 34px 16px 70px;
+  }
+
+  .page h1 {
+    font-size: 34px;
+  }
+}

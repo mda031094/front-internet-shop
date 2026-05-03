@@ -1,0 +1,104 @@
+.page {
+  margin: 0 auto;
+  max-width: 940px;
+  padding: 58px 36px 120px;
+}
+
+.page h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 38px;
+}
+
+.page form {
+  display: grid;
+  gap: 34px;
+}
+
+.formBox {
+  background: #fff;
+  border: 2px solid #000;
+  padding: 36px 44px;
+}
+
+.formBox h2 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.formBox label {
+  display: grid;
+  font-size: 22px;
+  font-weight: 800;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.formBox input,
+.formBox textarea {
+  border: 2px solid #000;
+  font-size: 22px;
+  min-height: 66px;
+  padding: 16px;
+  width: 100%;
+}
+
+.formBox textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.radioLine {
+  align-items: center;
+  border: 2px solid #000;
+  display: flex !important;
+  flex-direction: row;
+  gap: 18px !important;
+  margin-top: 18px !important;
+  min-height: 66px;
+  padding: 16px;
+}
+
+.radioLine input {
+  min-height: auto;
+  width: auto;
+}
+
+.wideButton {
+  align-items: center;
+  background: #000;
+  border: 2px solid #000;
+  color: #fff;
+  display: inline-flex;
+  font-size: 31px;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 104px;
+  padding: 16px 22px;
+  text-align: center;
+  width: 100%;
+}
+
+.wideButton:hover {
+  background: #222;
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding: 34px 16px 70px;
+  }
+
+  .page h1 {
+    font-size: 34px;
+  }
+
+  .formBox {
+    padding: 24px 18px;
+  }
+
+  .wideButton {
+    font-size: 28px;
+  }
+}

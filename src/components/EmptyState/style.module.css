@@ -1,0 +1,37 @@
+.emptyState {
+  background: #fff;
+  border: 2px solid #000;
+  padding: 50px;
+  text-align: center;
+}
+
+.wideButton {
+  align-items: center;
+  background: #000;
+  border: 2px solid #000;
+  color: #fff;
+  display: inline-flex;
+  font-size: 31px;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 104px;
+  padding: 16px 22px;
+  text-align: center;
+  width: 100%;
+}
+
+.wideButton:hover {
+  background: #222;
+}
+
+.inlineButton {
+  font-size: 22px;
+  margin-top: 20px;
+  min-height: 64px;
+}
+
+@media (max-width: 620px) {
+  .wideButton {
+    font-size: 28px;
+  }
+}

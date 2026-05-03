@@ -1,0 +1,61 @@
+.page {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 48px 36px 120px;
+}
+
+.heroBox {
+  align-items: center;
+  border: 3px solid #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 178px;
+  text-align: center;
+}
+
+.heroBox h1 {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.heroBox p {
+  color: #2e3a4d;
+  margin-bottom: 0;
+}
+
+.sectionBlock {
+  margin-top: 46px;
+}
+
+.sectionBlock > h2 {
+  border-bottom: 2px solid #000;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 22px;
+  padding-bottom: 8px;
+}
+
+.recommendedGrid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 980px) {
+  .recommendedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding: 34px 16px 70px;
+  }
+
+  .heroBox h1 {
+    font-size: 25px;
+  }
+}

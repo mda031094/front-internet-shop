@@ -1,0 +1,38 @@
+.page {
+  margin: 0 auto;
+  max-width: 940px;
+  padding: 58px 36px 120px;
+}
+
+.page h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 38px;
+}
+
+.page p {
+  color: #2e3a4d;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.page a {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.filterDivider {
+  border-top: 2px solid #000;
+  margin: 14px 0 24px;
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding: 34px 16px 70px;
+  }
+
+  .page h1 {
+    font-size: 34px;
+  }
+}

@@ -1,25 +1,26 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import styles from './style.module.css';
 
 export function SiteFrame({ children }) {
   const { count } = useCart();
 
   return (
-    <div className="app-shell">
-      <header className="site-header">
-        <Link className="logo" to="/">
+    <div className={styles.appShell}>
+      <header className={styles.siteHeader}>
+        <Link className={styles.logo} to="/">
           ЛОГО
         </Link>
-        <nav className="site-nav">
+        <nav className={styles.siteNav}>
           <NavLink to="/catalog">Каталог</NavLink>
           <NavLink to="/articles">Статьи</NavLink>
           <NavLink to="/cart">Корзина{count ? ` (${count})` : ''}</NavLink>
         </nav>
       </header>
 
-      <main className="site-main">{children}</main>
+      <main className={styles.siteMain}>{children}</main>
 
-      <footer className="site-footer">ПОДВАЛ САЙТА</footer>
+      <footer className={styles.siteFooter}>ПОДВАЛ САЙТА</footer>
     </div>
   );
 }

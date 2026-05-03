@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StatusRow } from '../../components/StatusRow';
 import { useCart } from '../../context/CartContext';
+import styles from './style.module.css';
 
 export function TrackingPage() {
   const { lastOrder } = useCart();
@@ -13,9 +14,9 @@ export function TrackingPage() {
   };
 
   return (
-    <div className="page tracking-page">
+    <div className={styles.page}>
       <h1>Отслеживание заказа</h1>
-      <section className="track-search">
+      <section className={styles.trackSearch}>
         <h2>Введите номер заказа</h2>
         <div>
           <input value={orderNumber} onChange={(event) => setOrderNumber(event.target.value)} placeholder="12345" />
@@ -23,9 +24,9 @@ export function TrackingPage() {
         </div>
       </section>
 
-      <section className="order-info">
+      <section className={styles.orderInfo}>
         <h2>Информация о заказе #{order.id || '12345'}</h2>
-        <div className="filter-divider" />
+        <div className={styles.filterDivider} />
         <StatusRow label="Статус заказа:" value={order.status} />
         <StatusRow label="Статус оплаты:" value={order.payment} />
         <StatusRow label="Способ получения:" value={order.delivery} />

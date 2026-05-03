@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { articles } from '../../data/mockData';
+import styles from './style.module.css';
 
 export function ArticlePage() {
   const { id } = useParams();
@@ -10,11 +11,11 @@ export function ArticlePage() {
   }
 
   return (
-    <article className="page article-page">
+    <article className={styles.page}>
       <Link to="/articles">← Все статьи</Link>
       <h1>{article.title}</h1>
       <p>{article.excerpt}</p>
-      <div className="filter-divider" />
+      <div className={styles.filterDivider} />
       <p>{article.content}</p>
     </article>
   );

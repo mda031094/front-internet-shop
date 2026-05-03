@@ -1,0 +1,90 @@
+.page {
+  margin: 0 auto;
+  max-width: 940px;
+  padding: 58px 36px 120px;
+}
+
+.page h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 38px;
+}
+
+.trackSearch,
+.orderInfo {
+  background: #fff;
+  border: 2px solid #000;
+  padding: 42px 48px;
+}
+
+.trackSearch {
+  margin-bottom: 44px;
+}
+
+.trackSearch h2,
+.orderInfo h2 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.trackSearch div {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1fr 300px;
+}
+
+.trackSearch input {
+  border: 2px solid #000;
+  font-size: 22px;
+  min-height: 66px;
+  padding: 16px;
+  width: 100%;
+}
+
+.trackSearch button {
+  background: #000;
+  border: 2px solid #000;
+  color: #fff;
+  display: inline-flex;
+  font-size: 20px;
+  font-weight: 800;
+  justify-content: center;
+  padding: 16px 22px;
+  text-align: center;
+}
+
+.trackSearch button:hover {
+  background: #222;
+}
+
+.orderInfo {
+  border-width: 6px;
+}
+
+.filterDivider {
+  border-top: 2px solid #000;
+  margin: 14px 0 24px;
+}
+
+@media (max-width: 980px) {
+  .trackSearch div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding: 34px 16px 70px;
+  }
+
+  .page h1 {
+    font-size: 34px;
+  }
+
+  .trackSearch,
+  .orderInfo {
+    padding: 24px 18px;
+  }
+}

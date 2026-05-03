@@ -2,6 +2,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { products } from '../../data/mockData';
 import { money } from '../../utils/format';
+import styles from './style.module.css';
 
 export function ProductPage() {
   const { id } = useParams();
@@ -13,13 +14,13 @@ export function ProductPage() {
   }
 
   return (
-    <div className="page product-page">
-      <div className="product-detail">
-        <div className="photo-placeholder big">[ФОТО]</div>
-        <section className="product-info">
+    <div className={styles.page}>
+      <div className={styles.productDetail}>
+        <div className={styles.photoPlaceholder}>[ФОТО]</div>
+        <section className={styles.productInfo}>
           <h1>{product.fullTitle}</h1>
           <p>{product.description}</p>
-          <div className="product-price">{money(product.price)}</div>
+          <div className={styles.productPrice}>{money(product.price)}</div>
           <button type="button" onClick={() => addItem(product.id)}>
             В корзину
           </button>

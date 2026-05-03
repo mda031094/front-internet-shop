@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import styles from './style.module.css';
 
 export function CheckoutPage() {
   const navigate = useNavigate();
@@ -18,10 +19,10 @@ export function CheckoutPage() {
   };
 
   return (
-    <div className="page form-page">
+    <div className={styles.page}>
       <h1>Оформление заказа</h1>
       <form onSubmit={submitOrder}>
-        <section className="form-box">
+        <section className={styles.formBox}>
           <h2>Контактная информация</h2>
           <label>
             ФИО
@@ -52,9 +53,9 @@ export function CheckoutPage() {
           </label>
         </section>
 
-        <section className="form-box">
+        <section className={styles.formBox}>
           <h2>Способ получения</h2>
-          <label className="radio-line">
+          <label className={styles.radioLine}>
             <input
               checked={form.delivery === 'pickup'}
               name="delivery"
@@ -63,7 +64,7 @@ export function CheckoutPage() {
             />
             Самовывоз
           </label>
-          <label className="radio-line">
+          <label className={styles.radioLine}>
             <input
               checked={form.delivery === 'courier'}
               name="delivery"
@@ -74,7 +75,7 @@ export function CheckoutPage() {
           </label>
         </section>
 
-        <button className="wide-button" type="submit">
+        <button className={styles.wideButton} type="submit">
           Оформить заказ
         </button>
       </form>
