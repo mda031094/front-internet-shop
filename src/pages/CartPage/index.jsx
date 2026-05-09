@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { EmptyState } from '../../components/EmptyState';
-import { useCart } from '../../context/CartContext';
+import { updateQuantity } from '../../store/cartSlice';
+import { selectCartItems, selectCartTotal } from '../../store/selectors';
 import { money } from '../../utils/format';
 import styles from './style.module.css';
 
 export function CartPage() {
-  const { cartItems, total, updateQuantity } = useCart();
+  const dispatch = useDispatch();
+  const cartItems = useSelector(selectCartItems);
+  const total = useSelector(selectCartTotal);
 
   return (
     <div className={styles.page}>
@@ -26,11 +30,11 @@ export function CartPage() {
                 <span>{item.fullTitle}</span>
                 <span>{money(item.price)}</span>
                 <span className={styles.quantityControl}>
-                  <button type="button" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
+                  <button type="button" onClick={() => dispatch(updateQuantity({ id: item.id, quantity: item.quantity - 1 }))}>
                     -
                   </button>
                   <b>{item.quantity}</b>
-                  <button type="button" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+                  <button type="button" onClick={() => dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }))}>
                     +
                   </button>
                 </span>

@@ -1,9 +1,12 @@
+import { useSelector } from 'react-redux';
 import { CatalogLayout } from '../../components/CatalogLayout';
 import { ProductCard } from '../../components/ProductCard';
-import { products, recommendedIds } from '../../data/mockData';
+import { recommendedIds } from '../../data/mockData';
+import { selectProducts } from '../../store/selectors';
 import styles from './style.module.css';
 
 export function HomePage() {
+  const products = useSelector(selectProducts);
   const recommended = products.filter((product) => recommendedIds.includes(product.id));
 
   return (

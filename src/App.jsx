@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { SiteFrame } from './components/SiteFrame';
 import { ArticlePage } from './pages/ArticlePage';
@@ -9,8 +11,15 @@ import { ConfirmationPage } from './pages/ConfirmationPage';
 import { HomePage } from './pages/HomePage';
 import { ProductPage } from './pages/ProductPage';
 import { TrackingPage } from './pages/TrackingPage';
+import { loadCatalog } from './store/productsSlice';
 
 export function App() {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(loadCatalog());
+  }, [dispatch]);
+
   return (
     <SiteFrame>
       <Routes>

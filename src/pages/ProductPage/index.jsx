@@ -1,16 +1,32 @@
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, useParams } from 'react-router-dom';
-import { useCart } from '../../context/CartContext';
-import { products } from '../../data/mockData';
+import { addToCart } from '../../store/cartSlice';
+import { loadProductDetails } from '../../store/productsSlice';
+import { selectProducts, selectProductsStatus } from '../../store/selectors';
 import { money } from '../../utils/format';
 import styles from './style.module.css';
 
 export function ProductPage() {
   const { id } = useParams();
-  const { addItem } = useCart();
+  const dispatch = useDispatch();
+  const products = useSelector(selectProducts);
+  const status = useSelector(selectProductsStatus);
   const product = products.find((item) => item.id === id);
+  const isAvailable = product?.availability !== 'UNAVAILABLE';
+
+  useEffect(() => {
+    if (id) {
+      dispatch(loadProductDetails(id));
+    }
+  }, [dispatch, id]);
+
+  if (!product && status !== 'loading') {
+    return <Navigate to="/catalog" replace />;
+  }
 
   if (!product) {
-    return <Navigate to="/catalog" replace />;
+    return <div className={styles.page}>Загружаем товар...</div>;
   }
 
   return (
@@ -21,8 +37,8 @@ export function ProductPage() {
           <h1>{product.fullTitle}</h1>
           <p>{product.description}</p>
           <div className={styles.productPrice}>{money(product.price)}</div>
-          <button type="button" onClick={() => addItem(product.id)}>
-            В корзину
+          <button disabled={!isAvailable} type="button" onClick={() => dispatch(addToCart(product.id))}>
+            {isAvailable ? 'В корзину' : 'Нет в наличии'}
           </button>
         </section>
       </div>

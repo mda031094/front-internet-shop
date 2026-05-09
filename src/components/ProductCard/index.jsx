@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
-import { useCart } from '../../context/CartContext';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../../store/cartSlice';
 import { money } from '../../utils/format';
 import styles from './style.module.css';
 
 export function ProductCard({ product, compact = false }) {
-  const { addItem } = useCart();
+  const dispatch = useDispatch();
+  const isAvailable = product.availability !== 'UNAVAILABLE';
 
   return (
     <article className={`${styles.productCard} ${compact ? styles.compact : ''}`}>
@@ -15,8 +17,8 @@ export function ProductCard({ product, compact = false }) {
         <h3>{product.title}</h3>
       </Link>
       <strong>{money(product.price)}</strong>
-      <button type="button" onClick={() => addItem(product.id)}>
-        В корзину
+      <button disabled={!isAvailable} type="button" onClick={() => dispatch(addToCart(product.id))}>
+        {isAvailable ? 'В корзину' : 'Нет в наличии'}
       </button>
     </article>
   );

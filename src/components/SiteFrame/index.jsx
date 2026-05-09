@@ -1,9 +1,10 @@
 import { Link, NavLink } from 'react-router-dom';
-import { useCart } from '../../context/CartContext';
+import { useSelector } from 'react-redux';
+import { selectCartCount } from '../../store/selectors';
 import styles from './style.module.css';
 
 export function SiteFrame({ children }) {
-  const { count } = useCart();
+  const count = useSelector(selectCartCount);
 
   return (
     <div className={styles.appShell}>

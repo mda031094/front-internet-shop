@@ -1,21 +1,28 @@
 import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { useCart } from '../../context/CartContext';
+import { createOrder } from '../../store/ordersSlice';
+import { selectCartItems } from '../../store/selectors';
 import styles from './style.module.css';
 
 export function CheckoutPage() {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { cartItems, createOrder } = useCart();
+  const cartItems = useSelector(selectCartItems);
+  const createStatus = useSelector((state) => state.orders.createStatus);
+  const createError = useSelector((state) => state.orders.createError);
   const [form, setForm] = useState({ name: '', phone: '', address: '', delivery: 'pickup' });
 
   if (cartItems.length === 0) {
     return <Navigate to="/cart" replace />;
   }
 
-  const submitOrder = (event) => {
+  const submitOrder = async (event) => {
     event.preventDefault();
-    createOrder(form);
-    navigate('/confirmation');
+    const result = await dispatch(createOrder({ customer: form, items: cartItems }));
+    if (createOrder.fulfilled.match(result)) {
+      navigate('/confirmation');
+    }
   };
 
   return (
@@ -45,7 +52,7 @@ export function CheckoutPage() {
           <label>
             Адрес
             <textarea
-              required
+              required={form.delivery === 'courier'}
               placeholder="Введите адрес доставки"
               value={form.address}
               onChange={(event) => setForm({ ...form, address: event.target.value })}
@@ -75,8 +82,9 @@ export function CheckoutPage() {
           </label>
         </section>
 
+        {createError && <p>{createError}</p>}
         <button className={styles.wideButton} type="submit">
-          Оформить заказ
+          {createStatus === 'loading' ? 'Оформляем...' : 'Оформить заказ'}
         </button>
       </form>
     </div>
