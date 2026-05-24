@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { SiteFrame } from './components/SiteFrame';
+import { AdminPage } from './pages/AdminPage';
 import { ArticlePage } from './pages/ArticlePage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { CartPage } from './pages/CartPage';
@@ -30,6 +31,7 @@ export function App() {
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/confirmation" element={<ConfirmationPage />} />
         <Route path="/tracking" element={<TrackingPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="/articles" element={<ArticlesPage />} />
         <Route path="/articles/:id" element={<ArticlePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

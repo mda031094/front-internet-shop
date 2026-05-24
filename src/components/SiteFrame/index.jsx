@@ -16,6 +16,7 @@ export function SiteFrame({ children }) {
           <NavLink to="/catalog">Каталог</NavLink>
           <NavLink to="/articles">Статьи</NavLink>
           <NavLink to="/cart">Корзина{count ? ` (${count})` : ''}</NavLink>
+          <NavLink to="/admin">Админ</NavLink>
         </nav>
       </header>
 
